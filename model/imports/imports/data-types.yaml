@@ -68,7 +68,7 @@ types:
     pattern: "^[A-Z]{2}(-[A-Z0-9]{1,3})?$"
   OpaqueId:
     typeof: string
-    description: "An opaque identifier of a person or a workload, such as the sub claim of IAM-036. Never a name, an email address or a number that identifies a person. DAT-092, IAM-091."
+    description: "An opaque identifier of a person or a workload, such as the subject of an access token. Never a name, an email address or a number that identifies a person. DAT-092."
     pattern: "^\\S{1,255}$"
   SemanticVersion:
     typeof: string
@@ -185,9 +185,9 @@ enums:
       read: {description: "Read at the source or in an archived copy of it."}
       to-be-verified: {description: "Not read at the source."}
   VisibilityClass:
-    description: "Who may see a field, from the widest to the narrowest. REG-070 defines the classes; this list only carries their codes."
+    description: "Who may see a field, from the widest to the narrowest. This list only carries the codes; informative: REG-070 of the registry specification defines what each class means. DAT-090."
     permissible_values:
-      public: {description: "Anyone."}
-      parties: {description: "The parties of the record and their representatives, and the agency."}
-      agency: {description: "The register body and the recipients of an access policy."}
-      restricted: {description: "Only the roles that a profile names for the purpose."}
+      public: {}
+      parties: {}
+      agency: {}
+      restricted: {}
