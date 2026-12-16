@@ -223,6 +223,6 @@ The research read the link:https://blog.pcisecuritystandards.org/faq-clarifies-n
 [cols="1,1,4",options="header"]
 |===
 |Version |Date |Change
-|0.2.0 |Unreleased |Puts payments to persons out of scope (FEE-001), and takes the shared definitions of the models from the data types specification.
+|0.2.0 |2026-12-16 |Puts payments to persons out of scope (FEE-001), and takes the shared definitions of the models from the data types specification.
 |0.1.0 |2026-11-22 |First version.
 |===

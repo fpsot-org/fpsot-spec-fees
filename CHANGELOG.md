@@ -6,6 +6,8 @@ and versions follow [Semantic Versioning 2.0.0](https://semver.org/spec/v2.0.0.h
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-16
+
 ### Changed (breaking)
 
 - The class `ProfileDefaults` of `model/fees.yaml` is now `FeeProfileDefaults`, so that it no longer clashes with the profile classes of other FPSOT models. A tool or a model that names `ProfileDefaults` must use the new name; the profile files themselves do not change (FEE-014).
@@ -48,5 +50,6 @@ and versions follow [Semantic Versioning 2.0.0](https://semver.org/spec/v2.0.0.h
 - No profile sets a Québec sales tax treatment, a Québec remission or a French rule.
 - The generated forms of the model under DMO-014 and DMO-015, and the `model/examples/` folder of DMO-017, are deferred to the conformance suite.
 
-[Unreleased]: https://github.com/fpsot-org/fpsot-spec-fees/compare/v0.1.0...HEAD
+[Unreleased]: https://github.com/fpsot-org/fpsot-spec-fees/compare/v0.2.0...HEAD
+[0.2.0]: https://github.com/fpsot-org/fpsot-spec-fees/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/fpsot-org/fpsot-spec-fees/releases/tag/v0.1.0

@@ -236,6 +236,6 @@ Ce sont celles sur les décisions, les types de données, les interfaces, les es
 [cols="1,1,4",options="header"]
 |===
 |Version |Date |Changement
-|0.2.0 |Non publiée |Met hors de portée les paiements aux personnes (FEE-001), et prend les définitions communes des modèles dans la spécification sur les types de données.
+|0.2.0 |2026-12-16 |Met hors de portée les paiements aux personnes (FEE-001), et prend les définitions communes des modèles dans la spécification sur les types de données.
 |0.1.0 |2026-11-22 |Première version.
 |===
