@@ -19,9 +19,9 @@ description: >-
   its code and version refers to a published versioned artifact, not to an
   entity: the artifact is a released file, it never changes once released,
   and its code and version identify it. DMO-021 does not apply to such
-  artifacts, and the classes that describe them (DecisionType, Profile,
+  artifacts, and the classes that describe them (DecisionType, DecisionProfile,
   RuleVersion, ParameterSet) have no id.
-version: 0.2.0
+version: 0.3.0
 license: Community-Spec-1.0
 prefixes:
   linkml: https://w3id.org/linkml/
@@ -32,36 +32,17 @@ default_prefix: decisions
 default_range: string
 imports:
   - linkml:types
-  # A copy of model/data-types.yaml, release v0.1.1 of the FPSOT data types specification (DMO-012).
+  # A copy of model/data-types.yaml, release v0.2.0 of the FPSOT data types specification (DMO-012).
+  # It holds OpaqueId, SemanticVersion, Sha256Digest, LanguageTag, Any and LegalSource (DAT-090).
   - imports/data-types
 
 types:
-  LanguageTag:
-    typeof: string
-    description: "A BCP 47 language tag, such as fr or fr-CA. LOC-001."
-    pattern: "^[A-Za-z]{2,8}(-[A-Za-z0-9]{1,8})*$"
-  SemanticVersion:
-    typeof: string
-    description: "A version number under Semantic Versioning 2.0.0, without a leading v, such as 1.2.0. DEC-012, DEC-030."
-    pattern: "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$"
-  Sha256Digest:
-    typeof: string
-    description: "A SHA-256 digest of the exact bytes of an artifact, as 64 lower-case hexadecimal digits. DEC-030, DEC-048."
-    pattern: "^[0-9a-f]{64}$"
-  OpaqueId:
-    typeof: string
-    description: "An opaque identifier of a person or a workload, such as the sub claim of IAM-036. It is never a name, an email address or a number that identifies a person. IAM-091, IAM-093."
-    pattern: "^\\S{1,255}$"
   FreeText:
     typeof: string
     description: "Text that a person writes, kept as written. Only the slots that DEC-054 and DEC-062 name may hold it."
     pattern: "\\S"
 
 classes:
-  Any:
-    class_uri: linkml:Any
-    description: "Any JSON value: a string, a number, a boolean, an object such as Money, or a list. Used only for the values of facts and parameters, whose types vary by decision type. DEC-042, DEC-052."
-
   DecisionContainer:
     tree_root: true
     description: >-
@@ -188,6 +169,9 @@ classes:
         range: AutomationDegree
         required: true
         description: "How much a person took part, from the review steps that occurred. DEC-060."
+      deemed:
+        range: boolean
+        description: "True when the expiry of a clock produced the result, under a rule that gives silence an effect, and no person decided. Such a record is decided and fully automated, names no review step, and names the clock expiry among its inputs by reference. Absent or false otherwise. DEC-049."
       reviewStepIds:
         range: ReviewStep
         multivalued: true
@@ -325,12 +309,6 @@ classes:
       type: {required: true, pattern: "^[A-Z][A-Za-z0-9]*$", description: "The class name, such as PartyRole or Application. DMO-020."}
       id: {required: true, pattern: "^\\S{1,255}$", description: "The internal identifier of the object. DAT-060, DAT-061."}
       qualifier: {range: CodeValue, required: true, description: "The role of the object in the decision, such as subject or case. OBS-073."}
-
-  LegalSource:
-    description: "A provision of a law, a regulation or a policy, by stable URI. DEC-031."
-    attributes:
-      uri: {range: uri, required: true, description: "A stable URI of the provision, down to the article or paragraph. DEC-031."}
-      otherLanguageUris: {range: uri, multivalued: true, description: "The URI of the same provision in each other official language. DEC-031."}
 
   RuleSetReference:
     description: "The rule version that the service ran. DEC-030."
@@ -527,8 +505,8 @@ classes:
       explanationUri: {range: uri, description: "The general explanation. DEC-058."}
       exception: {range: CodeValue, description: "The ground for not publishing the source, such as protected-security-information. DEC-038."}
 
-  Profile:
-    description: "A jurisdiction profile: the controls that apply at each impact level. Each profile is a file in profiles/. A published versioned artifact, identified by its code and version, so it has no id under DMO-021. DEC-011, DEC-012."
+  DecisionProfile:
+    description: "A jurisdiction profile of this specification: the controls that apply at each impact level. Each profile is a file in profiles/. A published versioned artifact, identified by its code and version, so it has no id under DMO-021. DEC-011, DEC-012."
     attributes:
       code: {range: CodeValue, required: true, description: "The code of the profile. DEC-011."}
       version: {range: SemanticVersion, required: true, description: "The release of the profile. DEC-012."}

@@ -39,11 +39,16 @@ A fee here is an amount that a public body charges for a service, a right or a d
 A law, a regulation or a schedule sets it.
 A system MUST apply these rules to each such fee that it handles.
 Card processing, the choice of a payment provider, the accounting ledger and the collection of debts are out of scope.
-Taxes that a body assesses, such as income tax, are out of scope as well.
+Taxes that a body assesses and its payments to persons, such as benefits, are out of scope too.
 
 The specification stops at the edge of the provider.
 It sets what the software keeps about a payment.
 The provider and the banks move the money.
+
+These rules cover money that a person pays to a body, not money that a body pays out.
+The {abbr-fpsot} integrations specification maps the status of a benefit payment onto the payment status of FEE-042.
+INT-083 sets that mapping on its link:https://fpsot.org/integrations/benefits/[benefits page].
+That page is informative here, and adds no duty to this rule.
 
 == Roles and conformance classes
 
@@ -88,7 +93,7 @@ It MUST NOT define its own.
 [cols="2,3",options="header"]
 |===
 |Part |Owner and rules
-|Money, rounding statements, instants, dates, intervals, identifiers |Data types: DAT-010, DAT-014, DAT-023, DAT-050 to DAT-055, DAT-060 to DAT-066
+|Money, rounding statements, instants, dates, intervals, identifiers, and the shared definitions of the models |Data types: DAT-010, DAT-014, DAT-023, DAT-050 to DAT-055, DAT-060 to DAT-066, DAT-090 to DAT-098
 |The quote and the remission as decisions, rule versions, dated parameters, decision records |Decisions: DEC-020 to DEC-027, DEC-030 to DEC-037, DEC-040 to DEC-048
 |The payment status of a filing, and fees as decisions of a register |Registry: REG-024, REG-026
 |The payer as a party |Data models: DMO-040
@@ -218,5 +223,6 @@ The research read the link:https://blog.pcisecuritystandards.org/faq-clarifies-n
 [cols="1,1,4",options="header"]
 |===
 |Version |Date |Change
+|0.2.0 |2026-12-16 |Puts payments to persons out of scope (FEE-001), and takes the shared definitions of the models from the data types specification.
 |0.1.0 |2026-11-22 |First version.
 |===
