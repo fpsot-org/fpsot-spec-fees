@@ -15,7 +15,7 @@ Other specs own money and rounding statements (DAT), decision records, rule vers
 
 ## Scope, roles and legal status
 
-- Applies to software that quotes, collects, refunds or remits a fee under a law; card processing, provider choice, ledgers and debt collection are out of scope (FEE-001).
+- Applies to software that quotes, collects, refunds or remits a fee under a law; card processing, provider choice, ledgers, debt collection and payments that a body makes to persons, such as benefits, are out of scope (FEE-001).
 - State your conformance classes: `engine`, `adapter`, `profile`, `operator` (FEE-002).
 - Never claim that a fee, a refund or a remission meets a law, or that a deployment meets PCI DSS (FEE-003).
 - Follow the pinned versions (FEE-005); suites check output only, under TST-044 (FEE-006).

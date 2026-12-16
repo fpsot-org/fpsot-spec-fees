@@ -42,11 +42,16 @@ Des frais en ce sens sont une somme qu’un organisme public exige pour un servi
 Une loi, un règlement ou un barème la fixe.
 Un système DOIT appliquer ces règles à tous les frais de ce genre qu’il traite.
 Le traitement des cartes, le choix d’un fournisseur, le grand livre et le recouvrement sont hors de portée.
-Les impôts qu’un organisme établit, comme l’impôt sur le revenu, sont aussi hors de portée.
+Les impôts qu’établit un organisme et ses paiements à des personnes, comme des prestations, sont aussi hors de portée.
 
 La spécification s’arrête à la frontière du fournisseur.
 Elle fixe ce que le logiciel garde au sujet d’un paiement.
 Le fournisseur et les banques déplacent l’argent.
+
+Ces règles visent l’argent qu’une personne paie à un organisme, et non l’argent qu’un organisme verse.
+La spécification de {abbr-fpsot} sur les intégrations fait correspondre le statut d’un versement de prestation au statut de FEE-042.
+INT-083 fixe cette correspondance sur sa link:https://fpsot.org/fr/integrations/benefits/[page sur les prestations].
+Cette page est informative ici et n’ajoute aucune obligation à cette règle.
 
 == Rôles et classes de conformité
 
@@ -93,7 +98,7 @@ Elle NE DOIT PAS définir le sien.
 [cols="2,3",options="header"]
 |===
 |Élément |Responsable et règles
-|Montants, énoncé de l’arrondi, instants, dates, intervalles, identifiants |Types de données : DAT-010, DAT-014, DAT-023, DAT-050 à DAT-055, DAT-060 à DAT-066
+|Montants, énoncé de l’arrondi, instants, dates, intervalles, identifiants, et les définitions communes des modèles |Types de données : DAT-010, DAT-014, DAT-023, DAT-050 à DAT-055, DAT-060 à DAT-066, DAT-090 à DAT-098
 |Le devis et la remise comme décisions, versions de règles, paramètres datés, enregistrements de décision |Décisions : DEC-020 à DEC-027, DEC-030 à DEC-037, DEC-040 à DEC-048
 |Le statut de paiement d’une déclaration, et les frais comme décisions d’un registre |Registres : REG-024, REG-026
 |La personne qui paie, comme partie |Modèles de données : DMO-040
@@ -231,5 +236,6 @@ Ce sont celles sur les décisions, les types de données, les interfaces, les es
 [cols="1,1,4",options="header"]
 |===
 |Version |Date |Changement
+|0.2.0 |Non publiée |Met hors de portée les paiements aux personnes (FEE-001), et prend les définitions communes des modèles dans la spécification sur les types de données.
 |0.1.0 |2026-11-22 |Première version.
 |===

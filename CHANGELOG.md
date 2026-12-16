@@ -6,6 +6,20 @@ and versions follow [Semantic Versioning 2.0.0](https://semver.org/spec/v2.0.0.h
 
 ## [Unreleased]
 
+### Changed (breaking)
+
+- The class `ProfileDefaults` of `model/fees.yaml` is now `FeeProfileDefaults`, so that it no longer clashes with the profile classes of other FPSOT models. A tool or a model that names `ProfileDefaults` must use the new name; the profile files themselves do not change (FEE-014).
+
+### Changed
+
+- FEE-001 puts the payments that a body makes to persons, such as benefits, out of scope. An informative note points to the benefits page of the integrations specification (INT-083), which maps the status of a benefit payment onto the payment status of FEE-042. The model does not change for it.
+- The model imports release v0.2.0 of the data types model and release v0.3.0 of the decisions model; their copies replace the files in `model/imports/` unchanged.
+- The model no longer defines its own `JurisdictionCode`, `MonthDay`, `Verification` and `ProfileSource`, and uses the shared definitions of the data types model instead (DAT-090 to DAT-097). The patterns and the codes are the same.
+- `ProfileSource.date` is now any non-empty text, as in the shared definition (DAT-097), where it was a calendar date: a source dated as its publisher writes it, such as a month and a year, which the model refused, is now accepted. No rule of this specification requires a calendar date, and every dated source of the profiles of this release keeps one. `ProfileSource` also gains the optional `version` of the shared definition.
+- `LegalSource`, which the model takes from the decisions model, now comes from the data types model (DAT-098) and gains its optional `citation`. Every record that was valid stays valid.
+- The `examples` job of the continuous integration installs its tools with the action `setup-example-tools` of `fpsot-org/GitHub-Actions`, and `examples/test-examples.sh` validates the profiles, the schedules, the decision records and the fee records against the LinkML model. With `FPSOT_EXAMPLE_TOOLS=required`, which that action sets, a missing LinkML, rdflib or pyshacl fails the run instead of skipping a step.
+- The model is version 0.2.0.
+
 ## [0.1.0] - 2026-11-22
 
 ### Added
